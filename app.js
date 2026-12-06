@@ -72,6 +72,7 @@ let raid = null;
 let drag = null;
 let raidNote = "";
 let justSettled = false;
+let card = null;
 
 function $(id) {
   return document.getElementById(id);
@@ -209,7 +210,28 @@ function paintSpots() {
   document.querySelectorAll("[data-spot]").forEach((btn) => {
     btn.setAttribute("aria-pressed", state.spots.includes(btn.dataset.spot) ? "true" : "false");
   });
-  fillNotes($("spot-notes"), state.spots.map((id) => SPOTS[id]));
+}
+
+function showPop(id, textId, text) {
+  const pop = $(id);
+  if (!pop) return;
+  if (!text) {
+    pop.hidden = true;
+    return;
+  }
+  $(textId).textContent = text;
+  pop.hidden = false;
+}
+
+function paintCards() {
+  const spot = card && card.kind === "spot" ? SPOTS[card.id] : "";
+  const reason = card && card.kind === "reason" ? REASONS[card.id] : "";
+  const trouble = card && card.kind === "trouble" ? `${displayName(card.who)} — ${TROUBLES[card.id]}` : "";
+  const light = card && card.kind === "light" ? `${displayName(card.who)} — ${LIGHTS[card.id]}` : "";
+  showPop("spot-pop", "spot-pop-text", spot);
+  showPop("reason-pop", "reason-pop-text", reason);
+  showPop("trouble-pop", "trouble-pop-text", trouble);
+  showPop("light-pop", "light-pop-text", light);
 }
 
 function pieceCount(kind) {
@@ -348,28 +370,21 @@ function paintReasons() {
   document.querySelectorAll("[data-reason]").forEach((btn) => {
     btn.setAttribute("aria-pressed", state.reasons.includes(btn.dataset.reason) ? "true" : "false");
   });
-  fillNotes($("reason-notes"), state.reasons.map((id) => REASONS[id]));
 }
 
-function paintChoices(attr, values, labels, notesId) {
+function paintChoices(attr, values) {
   document.querySelectorAll(`[${attr}]`).forEach((btn) => {
     const id = btn.getAttribute(attr);
     btn.setAttribute("aria-pressed", values.includes(id) ? "true" : "false");
   });
-  const notes = [];
-  values.forEach((id, i) => {
-    if (!id) return;
-    notes.push(`${displayName(i)} — ${labels[id]}`);
-  });
-  fillNotes($(notesId), notes);
 }
 
 function paintTroubles() {
-  paintChoices("data-trouble", state.troubles, TROUBLES, "trouble-notes");
+  paintChoices("data-trouble", state.troubles);
 }
 
 function paintLights() {
-  paintChoices("data-light", state.lights, LIGHTS, "light-notes");
+  paintChoices("data-light", state.lights);
   const lamps = $("lamps");
   lamps.replaceChildren();
   const chosen = new Set(state.lights.filter(Boolean));
@@ -396,15 +411,6 @@ function paintSummary() {
   $("summary").hidden = list.childElementCount === 0;
 }
 
-function fillNotes(el, lines) {
-  el.replaceChildren();
-  lines.filter(Boolean).forEach((text) => {
-    const p = document.createElement("p");
-    p.textContent = text;
-    el.appendChild(p);
-  });
-}
-
 function paint() {
   paintNames();
   paintVerse();
@@ -414,6 +420,7 @@ function paint() {
   paintReasons();
   paintTroubles();
   paintLights();
+  paintCards();
   paintSummary();
 }
 
@@ -799,9 +806,24 @@ function bindDrag() {
   yard.addEventListener("pointercancel", endDrag);
 }
 
+function resetLevel() {
+  cancelRaid();
+  clearOutcome();
+  raidNote = "";
+  state.pieces = [];
+  state.guard = null;
+  state.selected = null;
+  state.held = false;
+  blip(330);
+  paint();
+  save();
+}
+
 function resetLesson() {
   cancelRaid();
+  clearOutcome();
   raidNote = "";
+  card = null;
   state.slide = 0;
   state.turn = 0;
   state.read = false;
@@ -837,6 +859,7 @@ function bind() {
   $("read-btn").addEventListener("click", readTogether);
   $("attack").addEventListener("click", sendBaddies);
   $("put-away").addEventListener("click", removeSelected);
+  $("reset-level").addEventListener("click", resetLevel);
   $("back").addEventListener("click", () => go(state.slide - 1));
   $("next").addEventListener("click", () => go(state.slide + 1));
   $("again").addEventListener("click", resetLesson);
@@ -867,16 +890,27 @@ function bind() {
     });
   });
 
+  document.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      card = null;
+      paintCards();
+    });
+  });
+
   document.querySelectorAll("[data-spot]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.spot;
       const index = state.spots.indexOf(id);
-      if (index >= 0) state.spots.splice(index, 1);
-      else {
+      if (index >= 0) {
+        state.spots.splice(index, 1);
+        if (card && card.kind === "spot" && card.id === id) card = null;
+      } else {
         state.spots.push(id);
+        card = { kind: "spot", id };
         blip();
       }
       paintSpots();
+      paintCards();
       save();
     });
   });
@@ -885,25 +919,32 @@ function bind() {
     btn.addEventListener("click", () => {
       const id = btn.dataset.reason;
       const index = state.reasons.indexOf(id);
-      if (index >= 0) state.reasons.splice(index, 1);
-      else {
+      if (index >= 0) {
+        state.reasons.splice(index, 1);
+        if (card && card.kind === "reason" && card.id === id) card = null;
+      } else {
         state.reasons.push(id);
+        card = { kind: "reason", id };
         advanceTurn();
         blip();
       }
       paintNames();
       paintReasons();
+      paintCards();
       save();
     });
   });
 
   document.querySelectorAll("[data-trouble]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.troubles[state.turn] = btn.dataset.trouble;
+      const who = state.turn;
+      state.troubles[who] = btn.dataset.trouble;
+      card = { kind: "trouble", id: btn.dataset.trouble, who };
       advanceTurn();
       blip();
       paintNames();
       paintTroubles();
+      paintCards();
       paintSummary();
       save();
     });
@@ -911,11 +952,14 @@ function bind() {
 
   document.querySelectorAll("[data-light]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.lights[state.turn] = btn.dataset.light;
+      const who = state.turn;
+      state.lights[who] = btn.dataset.light;
+      card = { kind: "light", id: btn.dataset.light, who };
       advanceTurn();
       blip();
       paintNames();
       paintLights();
+      paintCards();
       paintForts();
       paintSummary();
       save();

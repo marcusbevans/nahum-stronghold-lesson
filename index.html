@@ -54,17 +54,22 @@
       <section class="slide" id="slide-1" hidden>
         <h2 tabindex="-1">What do you see?</h2>
         <p class="hint">This is a stronghold. Tap a part and say what it does.</p>
-        <img class="picture" src="art/fortress.jpg" width="1100" height="825" alt="A simple stone stronghold on a green hill, with a wooden gate, a tower, and a banner.">
+        <div class="frame">
+          <img class="picture" src="art/fortress.jpg" width="1100" height="825" alt="A simple stone stronghold on a green hill, with a wooden gate, a tower, and a banner.">
+          <div class="pop" id="spot-pop" hidden>
+            <p id="spot-pop-text"></p>
+            <button class="x" type="button" data-close="spot" aria-label="Close">×</button>
+          </div>
+        </div>
         <div class="spots">
           <button class="spot" type="button" data-spot="walls" aria-pressed="false">Walls</button>
           <button class="spot" type="button" data-spot="tower" aria-pressed="false">Tower</button>
           <button class="spot" type="button" data-spot="gate" aria-pressed="false">Gate</button>
           <button class="spot" type="button" data-spot="banner" aria-pressed="false">Banner</button>
         </div>
-        <div class="notes" id="spot-notes"></div>
       </section>
 
-      <section class="slide" id="slide-2" hidden>
+      <section class="slide build-slide" id="slide-2" hidden>
         <h2 tabindex="-1">Build a stronghold</h2>
         <p class="hint">Choose who to keep safe. Drag walls around them. Then send the baddies.</p>
         <div class="yard" id="yard">
@@ -77,68 +82,87 @@
           <img class="miss-cloud" id="miss-cloud" alt="" src="art/cuts/cloud.png" hidden>
           <p class="stamp" id="stamp" hidden></p>
         </div>
-        <p class="tray-label">Keep safe</p>
-        <div class="tray tray-guard" role="group" aria-label="Who to keep safe">
-          <button type="button" data-guard="lamb"><img src="art/cuts/lamb.png" alt="" draggable="false"><span>Lamb</span></button>
-          <button type="button" data-guard="family"><img src="art/cuts/family.png" alt="" draggable="false"><span>Family</span></button>
+        <div class="build-side">
+          <p class="tray-label">Keep safe</p>
+          <div class="tray tray-guard" role="group" aria-label="Who to keep safe">
+            <button type="button" data-guard="lamb"><img src="art/cuts/lamb.png" alt="" draggable="false"><span>Lamb</span></button>
+            <button type="button" data-guard="family"><img src="art/cuts/family.png" alt="" draggable="false"><span>Family</span></button>
+          </div>
+          <p class="tray-label">Build</p>
+          <div class="tray" role="group" aria-label="Paper pieces">
+            <button type="button" data-add="wall"><img src="art/cuts/wall.png" alt="" draggable="false"><span>Wall</span></button>
+            <button type="button" data-add="tower"><img src="art/cuts/tower.png" alt="" draggable="false"><span>Tower</span></button>
+            <button type="button" data-add="gate"><img src="art/cuts/gate.png" alt="" draggable="false"><span>Gate</span></button>
+            <button type="button" data-add="banner"><img src="art/cuts/banner.png" alt="" draggable="false"><span>Banner</span></button>
+          </div>
+          <div class="build-actions">
+            <button class="btn" type="button" id="attack">Send the baddies</button>
+            <button class="btn secondary" type="button" id="put-away" hidden>Put this piece away</button>
+            <button class="btn secondary" type="button" id="reset-level">Reset this fort</button>
+          </div>
+          <p class="count" id="count">Tap a piece to start.</p>
         </div>
-        <p class="tray-label">Build</p>
-        <div class="tray" role="group" aria-label="Paper pieces">
-          <button type="button" data-add="wall"><img src="art/cuts/wall.png" alt="" draggable="false"><span>Wall</span></button>
-          <button type="button" data-add="tower"><img src="art/cuts/tower.png" alt="" draggable="false"><span>Tower</span></button>
-          <button type="button" data-add="gate"><img src="art/cuts/gate.png" alt="" draggable="false"><span>Gate</span></button>
-          <button type="button" data-add="banner"><img src="art/cuts/banner.png" alt="" draggable="false"><span>Banner</span></button>
-        </div>
-        <div class="build-actions">
-          <button class="btn" type="button" id="attack">Send the baddies</button>
-          <button class="btn secondary" type="button" id="put-away" hidden>Put this piece away</button>
-        </div>
-        <p class="count" id="count">Tap a piece to start.</p>
       </section>
 
       <section class="slide" id="slide-3" hidden>
         <h2 tabindex="-1">What are some reasons people might need a fortress?</h2>
         <p class="hint">Tap a reason. Then tell one more out loud.</p>
-        <div class="choices">
-          <button class="choice" type="button" data-reason="storm" aria-pressed="false">
-            <img src="art/storm.jpg" width="720" height="720" alt="A small stone cottage in gentle rain, with warm light in the windows.">
-            <span class="label">Storms</span>
-          </button>
-          <button class="choice" type="button" data-reason="family" aria-pressed="false">
-            <img src="art/shield.jpg" width="720" height="720" alt="A wooden shield leaning on a stone wall beside an olive branch.">
-            <span class="label">To keep family safe</span>
-          </button>
-          <button class="choice" type="button" data-reason="scared" aria-pressed="false">
-            <img src="art/blanket.jpg" width="720" height="720" alt="A cozy blanket fort in a sunny room with a stuffed lamb.">
-            <span class="label">When we feel scared</span>
-          </button>
-          <button class="choice" type="button" data-reason="danger" aria-pressed="false">
-            <span class="mark" aria-hidden="true"></span>
-            <span class="label">When danger is near</span>
-          </button>
+        <div class="frame">
+          <div class="choices">
+            <button class="choice" type="button" data-reason="storm" aria-pressed="false">
+              <img src="art/storm.jpg" width="720" height="720" alt="A small stone cottage in gentle rain, with warm light in the windows.">
+              <span class="label">Storms</span>
+            </button>
+            <button class="choice" type="button" data-reason="family" aria-pressed="false">
+              <img src="art/shield.jpg" width="720" height="720" alt="A wooden shield leaning on a stone wall beside an olive branch.">
+              <span class="label">To keep family safe</span>
+            </button>
+            <button class="choice" type="button" data-reason="scared" aria-pressed="false">
+              <img src="art/blanket.jpg" width="720" height="720" alt="A cozy blanket fort in a sunny room with a stuffed lamb.">
+              <span class="label">When we feel scared</span>
+            </button>
+            <button class="choice" type="button" data-reason="danger" aria-pressed="false">
+              <span class="mark" aria-hidden="true"></span>
+              <span class="label">When danger is near</span>
+            </button>
+          </div>
+          <div class="pop" id="reason-pop" hidden>
+            <p id="reason-pop-text"></p>
+            <button class="x" type="button" data-close="reason" aria-label="Close">×</button>
+          </div>
         </div>
-        <div class="notes" id="reason-notes"></div>
       </section>
 
       <section class="slide" id="slide-4" hidden>
         <h2 tabindex="-1">What makes our day a “day of trouble”?</h2>
         <p class="hint">A hard day can feel like this. Tap one, or just listen. You do not have to share.</p>
-        <div class="feels">
-          <button class="feel" type="button" data-trouble="sad" aria-pressed="false">Sad</button>
-          <button class="feel" type="button" data-trouble="scared" aria-pressed="false">Scared</button>
-          <button class="feel" type="button" data-trouble="hurt" aria-pressed="false">Hurt</button>
-          <button class="feel" type="button" data-trouble="lonely" aria-pressed="false">Lonely</button>
-          <button class="feel" type="button" data-trouble="mistake" aria-pressed="false">I made a mistake</button>
-          <button class="feel" type="button" data-trouble="unkind" aria-pressed="false">Someone was unkind</button>
+        <div class="frame">
+          <div class="feels">
+            <button class="feel" type="button" data-trouble="sad" aria-pressed="false">Sad</button>
+            <button class="feel" type="button" data-trouble="scared" aria-pressed="false">Scared</button>
+            <button class="feel" type="button" data-trouble="hurt" aria-pressed="false">Hurt</button>
+            <button class="feel" type="button" data-trouble="lonely" aria-pressed="false">Lonely</button>
+            <button class="feel" type="button" data-trouble="mistake" aria-pressed="false">I made a mistake</button>
+            <button class="feel" type="button" data-trouble="unkind" aria-pressed="false">Someone was unkind</button>
+          </div>
+          <div class="pop" id="trouble-pop" hidden>
+            <p id="trouble-pop-text"></p>
+            <button class="x" type="button" data-close="trouble" aria-label="Close">×</button>
+          </div>
         </div>
         <button class="btn secondary pass" type="button" id="pass">Just listening</button>
-        <div class="notes" id="trouble-notes"></div>
       </section>
 
       <section class="slide" id="slide-5" hidden>
         <h2 tabindex="-1">How is Jesus Christ like a stronghold for us?</h2>
         <p class="hint">Tap something true. Each builder can choose one.</p>
-        <img class="picture square" src="art/gate.jpg" width="900" height="900" alt="An open wooden gate in a stone wall, with warm light spilling onto the steps.">
+        <div class="frame">
+          <img class="picture square" src="art/gate.jpg" width="900" height="900" alt="An open wooden gate in a stone wall, with warm light spilling onto the steps.">
+          <div class="pop" id="light-pop" hidden>
+            <p id="light-pop-text"></p>
+            <button class="x" type="button" data-close="light" aria-label="Close">×</button>
+          </div>
+        </div>
         <div class="feels">
           <button class="feel" type="button" data-light="loves" aria-pressed="false">He loves me</button>
           <button class="feel" type="button" data-light="hears" aria-pressed="false">He hears my prayers</button>
@@ -149,7 +173,6 @@
         </div>
         <button class="btn secondary pass" type="button" id="pass-light">Just listening</button>
         <div id="lamps"></div>
-        <div class="notes" id="light-notes"></div>
       </section>
 
       <section class="slide" id="slide-6" hidden>
@@ -183,7 +206,7 @@
     <ol>
       <li>Read Nahum 1:7 together.</li>
       <li>Look at the fortress.</li>
-      <li>Choose a lamb or a family to keep safe. Drag walls around them, then send the baddies. Walls stop them. A gap lets them in.</li>
+      <li>Choose a lamb or a family to keep safe. Drag walls around them, then send the baddies. Walls stop them. A gap lets them in. Reset this fort clears the hill.</li>
       <li>Ask: What are some reasons people might need a fortress?</li>
       <li>Ask: What makes our day a “day of trouble”?</li>
       <li>Ask: How is Jesus Christ like a stronghold for us?</li>

@@ -217,6 +217,47 @@ main { flex: 1; padding-bottom: 1rem; }
   opacity: 0.55;
 }
 
+.frame {
+  position: relative;
+  margin-bottom: 0.85rem;
+}
+
+.frame .picture { margin-bottom: 0; }
+
+.pop {
+  position: absolute;
+  z-index: 3;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.7rem 0.7rem 0.9rem;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  border-radius: 0.95rem;
+  box-shadow: 0 10px 28px rgba(42, 36, 27, 0.2);
+}
+
+.pop p {
+  margin: 0;
+  flex: 1;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.x {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--stone);
+  background: var(--paper);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .picture {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -303,8 +344,8 @@ main { flex: 1; padding-bottom: 1rem; }
 
 .yard {
   position: relative;
-  aspect-ratio: 5 / 4;
-  min-height: 280px;
+  aspect-ratio: 1 / 1.05;
+  min-height: 380px;
   background: var(--sky);
   border-radius: 1.15rem;
   overflow: hidden;
@@ -689,6 +730,27 @@ dialog li { margin: 0.35rem 0; }
   }
   .slide h2 { font-size: 1.85rem; }
   .line { font-size: 2.05rem; }
+}
+
+@media (min-width: 820px) and (min-height: 700px) {
+  .sheet { width: min(1280px, calc(100vw - 2rem)); }
+  .picture.square { max-height: 460px; }
+  .choice img, .choice .mark { height: 150px; }
+  .build-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.62fr);
+    column-gap: 1.15rem;
+    align-items: start;
+  }
+  .build-slide > h2,
+  .build-slide > .hint { grid-column: 1 / -1; }
+  .build-slide .yard {
+    aspect-ratio: auto;
+    height: min(74dvh, 820px);
+    min-height: 520px;
+    margin-bottom: 0;
+  }
+  .build-side { position: sticky; top: 0.5rem; }
 }
 
 @media (max-width: 360px) {
