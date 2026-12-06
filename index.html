@@ -66,18 +66,28 @@
 
       <section class="slide" id="slide-2" hidden>
         <h2 tabindex="-1">Build a stronghold</h2>
-        <p class="hint">Tap a paper piece, then drag it with your finger. Build a wall the baddies cannot walk through.</p>
+        <p class="hint">Choose who to keep safe. Drag walls around them. Then send the baddies.</p>
         <div class="yard" id="yard">
           <div class="sun" aria-hidden="true"></div>
           <div class="ground" aria-hidden="true"></div>
+          <img class="halo" id="halo" alt="" src="art/cuts/halo.png" hidden>
+          <div id="guard"></div>
           <div class="placed" id="placed"></div>
           <div class="raiders" id="raiders"></div>
+          <img class="miss-cloud" id="miss-cloud" alt="" src="art/cuts/cloud.png" hidden>
+          <p class="stamp" id="stamp" hidden></p>
         </div>
+        <p class="tray-label">Keep safe</p>
+        <div class="tray tray-guard" role="group" aria-label="Who to keep safe">
+          <button type="button" data-guard="lamb"><img src="art/cuts/lamb.png" alt="" draggable="false"><span>Lamb</span></button>
+          <button type="button" data-guard="family"><img src="art/cuts/family.png" alt="" draggable="false"><span>Family</span></button>
+        </div>
+        <p class="tray-label">Build</p>
         <div class="tray" role="group" aria-label="Paper pieces">
-          <button type="button" data-add="wall"><span class="mini wall" aria-hidden="true"></span>Wall</button>
-          <button type="button" data-add="tower"><span class="mini tower" aria-hidden="true"></span>Tower</button>
-          <button type="button" data-add="gate"><span class="mini gate" aria-hidden="true"></span>Gate</button>
-          <button type="button" data-add="banner"><span class="mini banner" aria-hidden="true"></span>Banner</button>
+          <button type="button" data-add="wall"><img src="art/cuts/wall.png" alt="" draggable="false"><span>Wall</span></button>
+          <button type="button" data-add="tower"><img src="art/cuts/tower.png" alt="" draggable="false"><span>Tower</span></button>
+          <button type="button" data-add="gate"><img src="art/cuts/gate.png" alt="" draggable="false"><span>Gate</span></button>
+          <button type="button" data-add="banner"><img src="art/cuts/banner.png" alt="" draggable="false"><span>Banner</span></button>
         </div>
         <div class="build-actions">
           <button class="btn" type="button" id="attack">Send the baddies</button>
@@ -145,7 +155,7 @@
       <section class="slide" id="slide-6" hidden>
         <h2 tabindex="-1">The Lord is good</h2>
         <p class="lede">A strong hold in the day of trouble.</p>
-        <p class="hint" id="held-note" hidden>The baddies came, and your stronghold held.</p>
+        <p class="hint" id="held-note" hidden>The baddies came, and what you kept safe stayed safe.</p>
         <div class="stage" data-fort-host="always">
           <div class="sun" aria-hidden="true"></div>
         </div>
@@ -173,7 +183,7 @@
     <ol>
       <li>Read Nahum 1:7 together.</li>
       <li>Look at the fortress.</li>
-      <li>On the iPad, drag paper pieces into a fort. Then send the baddies. Walls stop them. Gaps let them through.</li>
+      <li>Choose a lamb or a family to keep safe. Drag walls around them, then send the baddies. Walls stop them. A gap lets them in.</li>
       <li>Ask: What are some reasons people might need a fortress?</li>
       <li>Ask: What makes our day a “day of trouble”?</li>
       <li>Ask: How is Jesus Christ like a stronghold for us?</li>

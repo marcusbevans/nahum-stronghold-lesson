@@ -4,7 +4,7 @@ A picture-book lesson for three children, ages 6–7, on Nahum 1:7:
 
 > The Lord is good, a strong hold in the day of trouble.
 
-Read the verse, drag paper pieces into a fortress, then send paper-cutout baddies at it. Walls stop them. Gaps let them through. Then talk:
+Read the verse, choose a lamb or a family to keep safe, and drag illustrated walls around them. Then send the baddies. If the walls hold, a light comes around what you protected. If one gets through, a cloud settles and you can try again. Then talk:
 
 - What are some reasons people might need a fortress?
 - What makes our day a “day of trouble”?

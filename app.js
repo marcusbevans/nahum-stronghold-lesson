@@ -35,14 +35,21 @@ const LIGHTS = {
 };
 
 const KINDS = {
-  wall: { label: "Wall", w: 28, h: 14, max: 8, solid: true },
-  tower: { label: "Tower", w: 16, h: 32, max: 4, solid: true },
-  gate: { label: "Gate", w: 18, h: 22, max: 2, solid: true },
-  banner: { label: "Banner", w: 14, h: 28, max: 2, solid: false },
+  wall: { label: "Wall", src: "art/cuts/wall.png", w: 26, h: 21, max: 8, solid: true },
+  tower: { label: "Tower", src: "art/cuts/tower.png", w: 13, h: 30, max: 4, solid: true },
+  gate: { label: "Gate", src: "art/cuts/gate.png", w: 15, h: 22, max: 2, solid: true },
+  banner: { label: "Banner", src: "art/cuts/banner.png", w: 10, h: 27, max: 2, solid: false },
 };
 
-const BADDIE_W = 16;
-const BADDIE_H = 18;
+const GUARDS = {
+  lamb: { label: "Lamb", src: "art/cuts/lamb.png", w: 16, h: 24 },
+  family: { label: "Family", src: "art/cuts/family.png", w: 24, h: 30 },
+};
+
+const BADDIE = {
+  wolf: { w: 16, h: 23 },
+  storm: { w: 18, h: 20 },
+};
 
 const state = {
   slide: 0,
@@ -51,6 +58,8 @@ const state = {
   read: false,
   spots: [],
   pieces: [],
+  guard: null,
+  outcome: null,
   reasons: [],
   troubles: [null, null, null],
   lights: [null, null, null],
@@ -62,6 +71,7 @@ const state = {
 let raid = null;
 let drag = null;
 let raidNote = "";
+let justSettled = false;
 
 function $(id) {
   return document.getElementById(id);
@@ -113,6 +123,13 @@ function load() {
     }
     state.sound = Boolean(data.sound);
     state.held = Boolean(data.held);
+    if (data.guard && GUARDS[data.guard.kind] && Number.isFinite(data.guard.x) && Number.isFinite(data.guard.y)) {
+      state.guard = {
+        kind: data.guard.kind,
+        x: clamp(data.guard.x, 14, 86),
+        y: clamp(data.guard.y, 20, 84),
+      };
+    }
   } catch {
     /* keep defaults */
   }
@@ -177,7 +194,7 @@ function paintNames() {
   });
   const line = $("turn-line");
   if (!line) return;
-  if (state.slide === 2) line.textContent = "Pass the iPad. Drag the paper pieces together.";
+  if (state.slide === 2) line.textContent = "Keep something safe. Pass the iPad and build around it.";
   else if (state.slide === 4 || state.slide === 5) line.textContent = `${displayName(state.turn)}'s turn to choose`;
   else line.textContent = "Take turns. Tap a name to choose who goes.";
 }
@@ -216,26 +233,113 @@ function renderPieces() {
     el.style.setProperty("--tilt", `${piece.tilt}deg`);
     el.setAttribute("aria-label", spec.label);
     el.setAttribute("aria-pressed", state.selected === piece.id ? "true" : "false");
+    const img = document.createElement("img");
+    img.src = spec.src;
+    img.alt = "";
+    img.draggable = false;
+    el.appendChild(img);
     host.appendChild(el);
   });
 }
 
+function renderGuard() {
+  const host = $("guard");
+  if (!host || (drag && drag.guard)) return;
+  host.replaceChildren();
+  if (!state.guard) return;
+  const spec = GUARDS[state.guard.kind];
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = "guard" + (state.selected === "guard" ? " picked" : "");
+  if (justSettled && state.outcome === "safe") el.classList.add("safe");
+  if (justSettled && state.outcome === "miss") el.classList.add("caught");
+  el.style.left = `${state.guard.x}%`;
+  el.style.top = `${state.guard.y}%`;
+  el.style.width = `${spec.w}%`;
+  el.style.height = `${spec.h}%`;
+  el.setAttribute("aria-label", spec.label);
+  el.setAttribute("aria-pressed", state.selected === "guard" ? "true" : "false");
+  const img = document.createElement("img");
+  img.src = spec.src;
+  img.alt = "";
+  img.draggable = false;
+  el.appendChild(img);
+  host.appendChild(el);
+}
+
+function setSpot(el, w, h, dy = 0) {
+  el.style.left = `${state.guard.x}%`;
+  el.style.top = `${state.guard.y + dy}%`;
+  el.style.width = `${w}%`;
+  el.style.height = `${h}%`;
+}
+
+function paintFx() {
+  const halo = $("halo");
+  const cloud = $("miss-cloud");
+  const stamp = $("stamp");
+  if (!halo || !cloud || !stamp) return;
+  if (!state.outcome || !state.guard) {
+    halo.hidden = true;
+    cloud.hidden = true;
+    stamp.hidden = true;
+    return;
+  }
+  const spec = GUARDS[state.guard.kind];
+  if (state.outcome === "safe") {
+    cloud.hidden = true;
+    setSpot(halo, 58, 72);
+    halo.hidden = false;
+    if (!halo.classList.contains("show")) halo.classList.add("show");
+    stamp.textContent = "Kept safe";
+    stamp.classList.add("safe");
+    stamp.classList.remove("miss");
+  } else {
+    halo.hidden = true;
+    const w = Math.max(34, Math.round(spec.w * 1.65));
+    setSpot(cloud, w, Math.round(w * 0.62), -6);
+    cloud.hidden = false;
+    if (!cloud.classList.contains("show")) cloud.classList.add("show");
+    stamp.textContent = "Got in";
+    stamp.classList.add("miss");
+    stamp.classList.remove("safe");
+  }
+  stamp.hidden = false;
+  if (!stamp.classList.contains("show")) stamp.classList.add("show");
+}
+
+function clearOutcome() {
+  state.outcome = null;
+  const halo = $("halo");
+  const cloud = $("miss-cloud");
+  const stamp = $("stamp");
+  if (halo) halo.classList.remove("show");
+  if (cloud) cloud.classList.remove("show");
+  if (stamp) stamp.classList.remove("show");
+}
+
 function paintYard() {
   renderPieces();
+  renderGuard();
+  paintFx();
   const away = $("put-away");
   away.hidden = !state.selected;
   const attack = $("attack");
   const running = Boolean(raid && raid.running);
-  attack.disabled = running;
+  attack.disabled = running || !state.guard;
   attack.textContent = running ? "Here they come…" : "Send the baddies";
-  const full = Object.keys(KINDS).filter((kind) => pieceCount(kind) >= KINDS[kind].max);
   document.querySelectorAll("[data-add]").forEach((btn) => {
     btn.disabled = pieceCount(btn.dataset.add) >= KINDS[btn.dataset.add].max;
   });
+  document.querySelectorAll("[data-guard]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", state.guard && state.guard.kind === btn.dataset.guard ? "true" : "false");
+  });
+  const full = Object.keys(KINDS).every((kind) => pieceCount(kind) >= KINDS[kind].max);
   if (raidNote) $("count").textContent = raidNote;
-  else if (!state.pieces.length) $("count").textContent = "Tap a piece, then drag it onto the hill.";
-  else if (full.length === 4) $("count").textContent = "The boxes are empty. Drag what you have, or put a piece away.";
-  else $("count").textContent = `${state.pieces.length} on the hill. Put walls where the baddies will walk.`;
+  else if (!state.guard) $("count").textContent = "Choose a lamb or a family to keep safe.";
+  else if (!state.pieces.length) $("count").textContent = "Drag walls around them, on every side.";
+  else if (full) $("count").textContent = "The boxes are empty. Drag what you have, or put a piece away.";
+  else $("count").textContent = "Put a wall on every path to what you are keeping safe.";
   const note = $("held-note");
   if (note) note.hidden = !state.held;
 }
@@ -360,18 +464,37 @@ function addPiece(kind) {
   const spec = KINDS[kind];
   if (!spec || pieceCount(kind) >= spec.max) return;
   cancelRaid();
+  clearOutcome();
   raidNote = "";
   const n = state.pieces.length;
   const piece = {
     id: nextPieceId(),
     kind,
-    x: 16 + (n % 4) * 22,
-    y: 70 + Math.floor(n / 4) * 16,
+    x: 18 + (n % 4) * 20,
+    y: 58 + Math.floor(n / 4) * 16,
     tilt: (n % 5) - 2,
   };
   state.pieces.push(piece);
   state.selected = piece.id;
+  state.held = false;
   advanceTurn();
+  blip();
+  paint();
+  save();
+}
+
+function setGuard(kind) {
+  if (!GUARDS[kind]) return;
+  cancelRaid();
+  clearOutcome();
+  raidNote = "";
+  state.held = false;
+  state.guard = {
+    kind,
+    x: state.guard ? state.guard.x : 50,
+    y: state.guard ? state.guard.y : 64,
+  };
+  state.selected = "guard";
   blip();
   paint();
   save();
@@ -380,8 +503,10 @@ function addPiece(kind) {
 function removeSelected() {
   if (!state.selected) return;
   cancelRaid();
+  clearOutcome();
   raidNote = "";
-  state.pieces = state.pieces.filter((p) => p.id !== state.selected);
+  if (state.selected === "guard") state.guard = null;
+  else state.pieces = state.pieces.filter((p) => p.id !== state.selected);
   state.selected = null;
   state.held = false;
   blip(330);
@@ -401,10 +526,20 @@ function overlaps(a, b) {
   return Math.abs(a.x - b.x) * 2 < a.w + b.w && Math.abs(a.y - b.y) * 2 < a.h + b.h;
 }
 
+function shrink(box, scale) {
+  return { x: box.x, y: box.y, w: box.w * scale, h: box.h * scale };
+}
+
+function guardBox() {
+  if (!state.guard) return null;
+  const spec = GUARDS[state.guard.kind];
+  return shrink({ x: state.guard.x, y: state.guard.y, w: spec.w, h: spec.h }, 0.62);
+}
+
 function solids() {
   return state.pieces
     .filter((p) => kindOf(p).solid)
-    .map((p) => ({ x: p.x, y: p.y, w: kindOf(p).w, h: kindOf(p).h }));
+    .map((p) => shrink({ x: p.x, y: p.y, w: kindOf(p).w, h: kindOf(p).h }, 0.78));
 }
 
 function cancelRaid() {
@@ -419,18 +554,21 @@ function baddieNode(kind) {
   const el = document.createElement("div");
   el.className = `baddie ${kind}`;
   el.setAttribute("aria-hidden", "true");
-  if (kind === "wolf") {
-    el.innerHTML = '<span class="ears"></span><span class="face"></span><span class="body"></span>';
-  } else {
-    el.innerHTML = '<span class="puff a"></span><span class="puff b"></span><span class="puff c"></span>';
-  }
+  const img = document.createElement("img");
+  img.src = `art/cuts/${kind}.png`;
+  img.alt = "";
+  img.draggable = false;
+  el.appendChild(img);
   return el;
 }
 
 function placeBaddie(item) {
   item.el.style.left = `${item.x}%`;
   item.el.style.top = `${item.y}%`;
+  item.el.style.width = `${item.w}%`;
+  item.el.style.height = `${item.h}%`;
   item.el.style.setProperty("--rot", `${item.rot}deg`);
+  item.el.style.setProperty("--flip", item.kind === "wolf" && item.vx < 0 ? "-1" : "1");
   item.el.classList.toggle("bonk", item.state === "bonk");
   item.el.classList.toggle("through", item.state === "in");
 }
@@ -450,36 +588,52 @@ function scrap(x, y) {
 
 function finishRaid() {
   const stopped = raid.items.filter((item) => item.state === "bonk").length;
-  const inside = raid.items.filter((item) => item.state === "in").length;
+  const reached = raid.items.filter((item) => item.state === "in").length;
   const walls = solids().length;
-  if (!walls) {
-    raidNote = "They walked in. The hill needs walls.";
-    state.held = false;
-  } else if (inside === 0 && stopped > 0) {
-    raidNote = "The stronghold held. Trouble came, and it could not get in.";
+  $("halo").classList.remove("show");
+  $("miss-cloud").classList.remove("show");
+  $("stamp").classList.remove("show");
+  if (reached === 0 && stopped > 0) {
+    state.outcome = "safe";
     state.held = true;
+    raidNote = "The stronghold held. What you kept safe is still safe.";
     blip(587);
+  } else if (!walls) {
+    state.outcome = "miss";
+    state.held = false;
+    raidNote = "They got in. The hill needs walls around what you are keeping safe.";
   } else if (stopped === 0) {
-    raidNote = "They walked through. Drag a wall into their path.";
+    state.outcome = "miss";
     state.held = false;
+    raidNote = "They walked through. Drag a wall onto their path.";
   } else {
-    raidNote = "Some got through the gaps. Drag a wall in the way, then send them again.";
+    state.outcome = "miss";
     state.held = false;
+    raidNote = "A gap let one through. Close it, then send them again.";
   }
   raid.running = false;
+  justSettled = true;
   paintYard();
+  justSettled = false;
   save();
 }
 
-function blockedAt(item, blocks) {
-  const dir = item.vx > 0 ? 1 : -1;
-  const end = dir > 0 ? 72 : 28;
-  for (let x = dir > 0 ? 0 : 100; dir > 0 ? x <= end : x >= end; x += dir * 3) {
-    const body = { x, y: item.y, w: BADDIE_W, h: BADDIE_H };
-    const hit = blocks.find((block) => overlaps(body, block));
-    if (hit) return { hit, x };
+function bodyOf(item) {
+  return shrink({ x: item.x, y: item.y, w: item.w, h: item.h }, 0.72);
+}
+
+function walkTo(item, blocks, guard) {
+  const steps = 48;
+  for (let i = 1; i <= steps; i += 1) {
+    const x = item.x0 + ((item.tx - item.x0) * i) / steps;
+    const y = item.y0 + ((item.ty - item.y0) * i) / steps;
+    const body = shrink({ x, y, w: item.w, h: item.h }, 0.72);
+    if (blocks.find((block) => overlaps(body, block))) {
+      return { state: "bonk", x, y, rot: item.vx >= 0 ? -76 : 76 };
+    }
+    if (guard && overlaps(body, guard)) return { state: "in", x, y, rot: 0 };
   }
-  return null;
+  return { state: "in", x: item.tx, y: item.ty, rot: 0 };
 }
 
 function stepRaid(now) {
@@ -488,18 +642,14 @@ function stepRaid(now) {
   raid.last = now;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const blocks = solids();
+  const guard = guardBox();
   if (reduce) {
     raid.items.forEach((item) => {
-      const found = blockedAt(item, blocks);
-      if (found) {
-        item.state = "bonk";
-        item.x = found.x - Math.sign(item.vx) * 6;
-        item.rot = item.vx > 0 ? -78 : 78;
-      } else {
-        item.state = "in";
-        item.x = item.vx > 0 ? 78 : 22;
-        item.rot = 0;
-      }
+      const found = walkTo(item, blocks, guard);
+      item.state = found.state;
+      item.x = found.x;
+      item.y = found.y;
+      item.rot = found.rot;
       placeBaddie(item);
     });
     finishRaid();
@@ -514,22 +664,22 @@ function stepRaid(now) {
       return;
     }
     item.x += item.vx * dt;
-    const body = { x: item.x, y: item.y, w: BADDIE_W, h: BADDIE_H };
+    item.y += item.vy * dt;
+    const body = bodyOf(item);
     const hit = blocks.find((block) => overlaps(body, block));
     if (hit) {
       item.state = "bonk";
-      item.rot = item.vx > 0 ? -78 : 78;
-      item.x -= Math.sign(item.vx) * 7;
+      item.rot = Math.abs(item.vx) >= Math.abs(item.vy) ? (item.vx >= 0 ? -76 : 76) : item.vy > 0 ? 70 : -70;
+      item.x -= Math.sign(item.vx || 1) * 2;
+      item.y -= Math.sign(item.vy || 1) * 2;
       $("yard").classList.add("shake");
       window.setTimeout(() => $("yard").classList.remove("shake"), 280);
       scrap(item.x, item.y);
       blip(196);
-    } else if ((item.vx > 0 && item.x > 74) || (item.vx < 0 && item.x < 26)) {
+    } else if (guard && overlaps(body, guard)) {
       item.state = "in";
-      item.rot = item.vx > 0 ? 14 : -14;
-    } else {
-      pending = true;
-    }
+      item.rot = 8;
+    } else pending = true;
     placeBaddie(item);
     if (item.state === "walk") pending = true;
   });
@@ -538,25 +688,43 @@ function stepRaid(now) {
 }
 
 function sendBaddies() {
+  if (!state.guard) {
+    raidNote = "First choose a lamb or a family to keep safe.";
+    paintYard();
+    return;
+  }
   cancelRaid();
+  clearOutcome();
   raidNote = "";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const host = $("raiders");
+  const g = state.guard;
   const specs = [
-    { kind: "wolf", y: 58, from: 1, wait: 0 },
-    { kind: "storm", y: 74, from: -1, wait: 0.28 },
-    { kind: "wolf", y: 86, from: 1, wait: 0.55 },
-    { kind: "storm", y: 46, from: -1, wait: 0.15 },
+    { kind: "wolf", x: 8, y: clamp(g.y - 10, 30, 76), wait: 0 },
+    { kind: "storm", x: 92, y: clamp(g.y + 8, 30, 76), wait: 0.22 },
+    { kind: "wolf", x: clamp(g.x - 8, 24, 76), y: 88, wait: 0.42 },
+    { kind: "storm", x: clamp(g.x + 10, 24, 76), y: 16, wait: 0.12 },
   ];
   const items = specs.map((spec) => {
     const el = baddieNode(spec.kind);
     host.appendChild(el);
+    const size = BADDIE[spec.kind];
+    const dx = g.x - spec.x;
+    const dy = g.y - spec.y;
+    const len = Math.hypot(dx, dy) || 1;
     const item = {
       el,
       kind: spec.kind,
-      x: spec.from > 0 ? -8 : 108,
+      x: spec.x,
       y: spec.y,
-      vx: spec.from * 34,
+      x0: spec.x,
+      y0: spec.y,
+      tx: g.x,
+      ty: g.y,
+      w: size.w,
+      h: size.h,
+      vx: (dx / len) * 30,
+      vy: (dy / len) * 30,
       rot: 0,
       wait: spec.wait,
       state: "walk",
@@ -573,54 +741,62 @@ function sendBaddies() {
 }
 
 function bindDrag() {
-  const host = $("placed");
-  host.addEventListener("pointerdown", (event) => {
-    const el = event.target.closest(".cut");
-    if (!el) return;
+  const yard = $("yard");
+  yard.addEventListener("pointerdown", (event) => {
+    const el = event.target.closest(".cut, .guard");
+    if (!el || !yard.contains(el)) return;
     event.preventDefault();
-    const piece = state.pieces.find((p) => p.id === el.dataset.id);
-    if (!piece) return;
     cancelRaid();
+    clearOutcome();
     raidNote = "";
-    state.selected = piece.id;
-    host.querySelectorAll(".cut").forEach((node) => {
-      node.classList.toggle("picked", node.dataset.id === piece.id);
-      node.setAttribute("aria-pressed", node.dataset.id === piece.id ? "true" : "false");
-    });
+    state.held = false;
+    const point = yardPoint(event);
+    if (el.classList.contains("guard") && state.guard) {
+      state.selected = "guard";
+      drag = { guard: true, el, dx: point.x - state.guard.x, dy: point.y - state.guard.y };
+    } else {
+      const piece = state.pieces.find((p) => p.id === el.dataset.id);
+      if (!piece) return;
+      state.selected = piece.id;
+      drag = { id: piece.id, el, dx: point.x - piece.x, dy: point.y - piece.y };
+    }
     try {
       el.setPointerCapture(event.pointerId);
     } catch {
       /* pointer already gone */
     }
-    const point = yardPoint(event);
-    drag = { id: piece.id, el, dx: point.x - piece.x, dy: point.y - piece.y };
+    paintFx();
     $("put-away").hidden = false;
   });
 
-  host.addEventListener("pointermove", (event) => {
+  yard.addEventListener("pointermove", (event) => {
     if (!drag) return;
-    const piece = state.pieces.find((p) => p.id === drag.id);
-    if (!piece) return;
     const point = yardPoint(event);
-    const x = clamp(point.x - drag.dx, 8, 92);
-    const y = clamp(point.y - drag.dy, 16, 90);
-    if (Math.abs(x - piece.x) + Math.abs(y - piece.y) > 0.8) drag.moved = true;
-    piece.x = x;
-    piece.y = y;
+    const x = clamp(point.x - drag.dx, 12, 88);
+    const y = clamp(point.y - drag.dy, 18, 86);
+    if (drag.guard && state.guard) {
+      if (Math.abs(x - state.guard.x) + Math.abs(y - state.guard.y) > 0.8) drag.moved = true;
+      state.guard.x = x;
+      state.guard.y = y;
+    } else {
+      const piece = state.pieces.find((p) => p.id === drag.id);
+      if (!piece) return;
+      if (Math.abs(x - piece.x) + Math.abs(y - piece.y) > 0.8) drag.moved = true;
+      piece.x = x;
+      piece.y = y;
+    }
     drag.el.style.left = `${x}%`;
     drag.el.style.top = `${y}%`;
   });
 
   const endDrag = () => {
     if (!drag) return;
-    const moved = drag.moved;
     drag = null;
-    if (moved) state.held = false;
     paint();
     save();
   };
-  host.addEventListener("pointerup", endDrag);
-  host.addEventListener("pointercancel", endDrag);
+  yard.addEventListener("pointerup", endDrag);
+  yard.addEventListener("pointercancel", endDrag);
 }
 
 function resetLesson() {
@@ -631,6 +807,8 @@ function resetLesson() {
   state.read = false;
   state.spots = [];
   state.pieces = [];
+  state.guard = null;
+  state.outcome = null;
   state.selected = null;
   state.reasons = [];
   state.troubles = [null, null, null];
@@ -676,6 +854,9 @@ function bind() {
 
   document.querySelectorAll("[data-add]").forEach((btn) => {
     btn.addEventListener("click", () => addPiece(btn.dataset.add));
+  });
+  document.querySelectorAll("[data-guard]").forEach((btn) => {
+    btn.addEventListener("click", () => setGuard(btn.dataset.guard));
   });
 
   document.querySelectorAll("[data-turn]").forEach((btn) => {
