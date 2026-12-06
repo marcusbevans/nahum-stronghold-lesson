@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahum 1:7 - The Lord is Our Stronghold</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+    min-height: 100vh;
+    color: #333;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2.5rem;
+    color: #1a5276;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+  }
+  .verse {
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border: 4px solid #f39c12;
+  }
+  .game-area {
+    background: rgba(255,255,255,0.85);
+    border-radius: 25px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 900px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .fortress-canvas {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(to top, #228B22 0%, #90EE90 40%, #87CEEB 100%);
+    border-radius: 15px;
+    border: 5px solid #8B4513;
+    margin: 15px 0;
+    overflow: hidden;
+  }
+  .hill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: #228B22;
+    border-radius: 50% 50% 0 0;
+  }
+  .piece {
+    position: absolute;
+    transition: all 0.5s ease;
+    cursor: pointer;
+  }
+  .wall {
+    width: 80px;
+    height: 60px;
+    background: linear-gradient(#A9A9A9, #696969);
+    border: 3px solid #4A4A4A;
+    border-radius: 5px;
+  }
+  .tower {
+    width: 50px;
+    height: 120px;
+    background: linear-gradient(#C0C0C0, #808080);
+    border: 3px solid #4A4A4A;
+    border-radius: 5px 5px 0 0;
+  }
+  .tower::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 5px;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 30px solid #e74c3c;
+  }
+  .flag {
+    font-size: 40px;
+    animation: wave 2s infinite;
+  }
+  @keyframes wave {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  .gate {
+    width: 70px;
+    height: 80px;
+    background: #8B4513;
+    border: 4px solid #5D3A1A;
+    border-radius: 5px 5px 0 0;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  button {
+    background: linear-gradient(#f39c12, #e67e22);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.3rem;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #d35400;
+    transition: all 0.1s;
+    font-weight: bold;
+  }
+  button:hover { transform: translateY(2px); box-shadow: 0 3px 0 #d35400; }
+  button:active { transform: translateY(5px); box-shadow: none; }
+  .questions {
+    max-width: 900px;
+    margin: 30px auto;
+  }
+  .question-card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-left: 8px solid #3498db;
+    transition: all 0.3s;
+  }
+  .question-card:hover { transform: scale(1.02); }
+  .question-card h3 { color: #2980b9; font-size: 1.4rem; margin-bottom: 10px; }
+  .answer {
+    display: none;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #27ae60;
+    background: #e8f8f5;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .answer.show { display: block; }
+  .reset-btn { background: linear-gradient(#e74c3c, #c0392b); }
+  .celebrate { animation: bounce 0.5s; }
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  footer { margin-top: 30px; font-size: 1rem; color: #555; }
+</style>
+</head>
+<body>
+  <h1>🏰 Build a Stronghold! 🏰</h1>
+  <div class="verse">
+    “The Lord is good, a strong hold in the day of trouble.”<br>
+    <small>— Nahum 1:7</small>
+  </div>
+
+  <div class="game-area">
+    <h2>Help build the fortress!</h2>
+    <p>Click the buttons to add pieces to our stronghold.</p>
+    <div class="fortress-canvas" id="canvas">
+      <div class="hill"></div>
+    </div>
+    <div class="buttons">
+      <button onclick="addPiece('wall')">🧱 Add Wall</button>
+      <button onclick="addPiece('tower')">🗼 Add Tower</button>
+      <button onclick="addPiece('gate')">🚪 Add Gate</button>
+      <button onclick="addPiece('flag')">🚩 Add Flag</button>
+      <button class="reset-btn" onclick="resetFortress()">🔄 Start Over</button>
+    </div>
+    <p id="status">Your stronghold is ready to protect!</p>
+  </div>
+
+  <div class="questions">
+    <h2>Let's Talk About It!</h2>
+    <div class="question-card" onclick="toggleAnswer(this)">
+      <h3>🛡️ Why do people need a fortress?</h3>
+      <div class="answer">
+        To stay safe from enemies, storms, or danger! A fortress keeps people protected inside strong walls.
+      </div>
+    </div>
+    <div class="question-card" onclick="toggleAnswer(this)">
+      <h3>😟 What makes a day a “day of trouble”?</h3>
+      <div class="answer">
+        When we feel scared, sad, sick, or things go wrong. Maybe a friend is mean, or we have a hard day. Jesus is with us then!
+      </div>
+    </div>
+    <div class="question-card" onclick="toggleAnswer(this)">
+      <h3>✝️ How is Jesus like a stronghold?</h3>
+      <div class="answer">
+        Jesus protects us, loves us, and is always strong for us. When we pray and trust Him, He is our safe place in trouble!
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    For kids ages 6-7 • Tap the questions to see answers • Build as many pieces as you like!
+  </footer>
+
+<script>
+  let pieces = [];
+  let pieceCount = 0;
+  const canvas = document.getElementById('canvas');
+
+  function addPiece(type) {
+    const piece = document.createElement('div');
+    piece.className = `piece ${type}`;
+    if (type === 'flag') piece.textContent = '🚩';
+    
+    // Random position on the hill area
+    const left = Math.random() * 70 + 10;
+    const bottom = Math.random() * 40 + 40;
+    piece.style.left = left + '%';
+    piece.style.bottom = bottom + 'px';
+    
+    if (type === 'tower') piece.style.bottom = (bottom + 20) + 'px';
+    
+    canvas.appendChild(piece);
+    pieces.push(piece);
+    pieceCount++;
+    
+    piece.classList.add('celebrate');
+    setTimeout(() => piece.classList.remove('celebrate'), 500);
+    
+    document.getElementById('status').textContent = `Great job! ${pieceCount} piece${pieceCount > 1 ? 's' : ''} in your stronghold! Jesus is our stronghold too!`;
+  }
+
+  function resetFortress() {
+    pieces.forEach(p => p.remove());
+    pieces = [];
+    pieceCount = 0;
+    document.getElementById('status').textContent = 'Your stronghold is ready to protect!';
+  }
+
+  function toggleAnswer(card) {
+    const answer = card.querySelector('.answer');
+    answer.classList.toggle('show');
+  }
+</script>
+</body>
+</html>
