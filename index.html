@@ -32,34 +32,42 @@
     </header>
 
     <main>
-      <section class="slide" id="slide-0">
-        <h2 tabindex="-1">Read this together</h2>
-        <p class="lede">A strong hold is a fortress. It is a safe, strong place.</p>
+      <section class="slide welcome" id="slide-0">
+        <figure class="hero">
+          <img src="art/fortress.jpg" width="1100" height="825" alt="A simple stone stronghold on a green hill, with a wooden gate, a tower, and a banner.">
+          <figcaption>
+            <p class="eyebrow">Nahum 1:7</p>
+            <h2 tabindex="-1">A strong hold</h2>
+          </figcaption>
+        </figure>
+        <p class="lede">A strong hold is a fortress. It is a safe, strong place. Read this together.</p>
         <blockquote class="verse">
           <span class="line" data-line="1">The Lord is good,</span>
           <span class="line" data-line="2">a strong hold</span>
           <span class="line" data-line="3">in the day of trouble.</span>
           <p class="cite">Nahum 1:7</p>
         </blockquote>
-        <p class="hint">Who is here? Add a name for each builder.</p>
-        <div class="names">
-          <label class="name"><span>Builder 1</span><input data-name="0" maxlength="16" autocomplete="off" placeholder="Name"></label>
-          <label class="name"><span>Builder 2</span><input data-name="1" maxlength="16" autocomplete="off" placeholder="Name"></label>
-          <label class="name"><span>Builder 3</span><input data-name="2" maxlength="16" autocomplete="off" placeholder="Name"></label>
-        </div>
         <button class="btn" type="button" id="read-btn">We read it together</button>
         <p class="hint" id="read-done" hidden>The verse is set, like stones in a wall. Press Next.</p>
+        <div class="who-card">
+          <p class="hint">Who is here? Add a name for each builder.</p>
+          <div class="names">
+            <label class="name"><span>Builder 1</span><input data-name="0" maxlength="16" autocomplete="off" placeholder="Name"></label>
+            <label class="name"><span>Builder 2</span><input data-name="1" maxlength="16" autocomplete="off" placeholder="Name"></label>
+            <label class="name"><span>Builder 3</span><input data-name="2" maxlength="16" autocomplete="off" placeholder="Name"></label>
+          </div>
+        </div>
       </section>
 
       <section class="slide" id="slide-1" hidden>
         <h2 tabindex="-1">What do you see?</h2>
-        <p class="hint">This is a stronghold. Tap a part and say what it does.</p>
+        <p class="hint">This is a stronghold. Tap the picture, or tap a name below.</p>
         <div class="frame">
           <img class="picture" src="art/fortress.jpg" width="1100" height="825" alt="A simple stone stronghold on a green hill, with a wooden gate, a tower, and a banner.">
-          <div class="pop" id="spot-pop" hidden>
-            <p id="spot-pop-text"></p>
-            <button class="x" type="button" data-close="spot" aria-label="Close">×</button>
-          </div>
+          <button class="hot" type="button" data-spot="walls" style="left:28%;top:62%" aria-pressed="false"><span>Walls</span></button>
+          <button class="hot" type="button" data-spot="tower" style="left:58%;top:28%" aria-pressed="false"><span>Tower</span></button>
+          <button class="hot" type="button" data-spot="gate" style="left:46%;top:62%" aria-pressed="false"><span>Gate</span></button>
+          <button class="hot" type="button" data-spot="banner" style="left:74%;top:8%" aria-pressed="false"><span>Banner</span></button>
         </div>
         <div class="spots">
           <button class="spot" type="button" data-spot="walls" aria-pressed="false">Walls</button>
@@ -71,7 +79,7 @@
 
       <section class="slide build-slide" id="slide-2" hidden>
         <h2 tabindex="-1">Build a stronghold</h2>
-        <p class="hint">Choose who to keep safe. Drag walls around them. Then send the baddies.</p>
+        <p class="hint">Drag a piece onto the hill. Drag it to the trash to put it away.</p>
         <div class="yard" id="yard">
           <div class="sun" aria-hidden="true"></div>
           <div class="ground" aria-hidden="true"></div>
@@ -97,16 +105,16 @@
           </div>
           <div class="build-actions">
             <button class="btn" type="button" id="attack">Send the baddies</button>
-            <button class="btn secondary" type="button" id="put-away" hidden>Put this piece away</button>
             <button class="btn secondary" type="button" id="reset-level">Reset this fort</button>
           </div>
-          <p class="count" id="count">Tap a piece to start.</p>
+          <div class="trash" id="trash">Trash</div>
+          <p class="count" id="count">Drag a piece onto the hill.</p>
         </div>
       </section>
 
       <section class="slide" id="slide-3" hidden>
         <h2 tabindex="-1">What are some reasons people might need a fortress?</h2>
-        <p class="hint">Tap a reason. Then tell one more out loud.</p>
+        <p class="hint">Tap a reason. The words stay at the bottom until you close them.</p>
         <div class="frame">
           <div class="choices">
             <button class="choice" type="button" data-reason="storm" aria-pressed="false">
@@ -122,13 +130,9 @@
               <span class="label">When we feel scared</span>
             </button>
             <button class="choice" type="button" data-reason="danger" aria-pressed="false">
-              <span class="mark" aria-hidden="true"></span>
+              <img src="art/danger.jpg" width="1408" height="1408" alt="A small wolf and a storm cloud near a stone wall, with warm light behind the gate.">
               <span class="label">When danger is near</span>
             </button>
-          </div>
-          <div class="pop" id="reason-pop" hidden>
-            <p id="reason-pop-text"></p>
-            <button class="x" type="button" data-close="reason" aria-label="Close">×</button>
           </div>
         </div>
       </section>
@@ -136,19 +140,13 @@
       <section class="slide" id="slide-4" hidden>
         <h2 tabindex="-1">What makes our day a “day of trouble”?</h2>
         <p class="hint">A hard day can feel like this. Tap one, or just listen. You do not have to share.</p>
-        <div class="frame">
-          <div class="feels">
-            <button class="feel" type="button" data-trouble="sad" aria-pressed="false">Sad</button>
-            <button class="feel" type="button" data-trouble="scared" aria-pressed="false">Scared</button>
-            <button class="feel" type="button" data-trouble="hurt" aria-pressed="false">Hurt</button>
-            <button class="feel" type="button" data-trouble="lonely" aria-pressed="false">Lonely</button>
-            <button class="feel" type="button" data-trouble="mistake" aria-pressed="false">I made a mistake</button>
-            <button class="feel" type="button" data-trouble="unkind" aria-pressed="false">Someone was unkind</button>
-          </div>
-          <div class="pop" id="trouble-pop" hidden>
-            <p id="trouble-pop-text"></p>
-            <button class="x" type="button" data-close="trouble" aria-label="Close">×</button>
-          </div>
+        <div class="feels">
+          <button class="feel" type="button" data-trouble="sad" aria-pressed="false">Sad</button>
+          <button class="feel" type="button" data-trouble="scared" aria-pressed="false">Scared</button>
+          <button class="feel" type="button" data-trouble="hurt" aria-pressed="false">Hurt</button>
+          <button class="feel" type="button" data-trouble="lonely" aria-pressed="false">Lonely</button>
+          <button class="feel" type="button" data-trouble="mistake" aria-pressed="false">I made a mistake</button>
+          <button class="feel" type="button" data-trouble="unkind" aria-pressed="false">Someone was unkind</button>
         </div>
         <button class="btn secondary pass" type="button" id="pass">Just listening</button>
       </section>
@@ -156,13 +154,7 @@
       <section class="slide" id="slide-5" hidden>
         <h2 tabindex="-1">How is Jesus Christ like a stronghold for us?</h2>
         <p class="hint">Tap something true. Each builder can choose one.</p>
-        <div class="frame">
-          <img class="picture square" src="art/gate.jpg" width="900" height="900" alt="An open wooden gate in a stone wall, with warm light spilling onto the steps.">
-          <div class="pop" id="light-pop" hidden>
-            <p id="light-pop-text"></p>
-            <button class="x" type="button" data-close="light" aria-label="Close">×</button>
-          </div>
-        </div>
+        <img class="picture square" src="art/gate.jpg" width="900" height="900" alt="An open wooden gate in a stone wall, with warm light spilling onto the steps.">
         <div class="feels">
           <button class="feel" type="button" data-light="loves" aria-pressed="false">He loves me</button>
           <button class="feel" type="button" data-light="hears" aria-pressed="false">He hears my prayers</button>
@@ -173,26 +165,14 @@
         </div>
         <button class="btn secondary pass" type="button" id="pass-light">Just listening</button>
         <div id="lamps"></div>
-      </section>
-
-      <section class="slide" id="slide-6" hidden>
-        <h2 tabindex="-1">The Lord is good</h2>
-        <p class="lede">A strong hold in the day of trouble.</p>
-        <p class="hint" id="held-note" hidden>The baddies came, and what you kept safe stayed safe.</p>
-        <div class="stage" data-fort-host="always">
-          <div class="sun" aria-hidden="true"></div>
-        </div>
-        <div class="summary" id="summary" hidden>
-          <h3>What we noticed</h3>
-          <ul id="summary-list"></ul>
-        </div>
-        <div class="prayer">
-          <h3>A prayer you may read</h3>
-          <p>Dear Heavenly Father, thank Thee that Thou art good. Thank Thee that Jesus Christ is a stronghold on a day of trouble. Help us remember we can pray. In the name of Jesus Christ, amen.</p>
-        </div>
-        <button class="btn secondary again" type="button" id="again">Start the lesson again</button>
+        <p class="close-line">The Lord is good, a strong hold in the day of trouble.</p>
       </section>
     </main>
+
+    <div class="note-dock" id="note-dock" hidden>
+      <p id="note-dock-text"></p>
+      <button class="x" type="button" id="note-dock-x" aria-label="Close">×</button>
+    </div>
 
     <footer class="nav">
       <button class="btn secondary" type="button" id="back">Back</button>
@@ -206,50 +186,18 @@
     <ol>
       <li>Read Nahum 1:7 together.</li>
       <li>Look at the fortress.</li>
-      <li>Choose a lamb or a family to keep safe. Drag walls around them, then send the baddies. Walls stop them. A gap lets them in. Reset this fort clears the hill.</li>
+      <li>Drag a lamb or a family onto the hill, then drag walls around them. Drag a piece to the trash to put it away. Send the baddies. Walls stop them. A gap lets them in.</li>
       <li>Ask: What are some reasons people might need a fortress?</li>
       <li>Ask: What makes our day a “day of trouble”?</li>
       <li>Ask: How is Jesus Christ like a stronghold for us?</li>
     </ol>
     <label class="sound"><input id="sound" type="checkbox"> Quiet tap sound</label>
-    <button class="btn" type="button" id="close-guide">Close</button>
+    <div class="guide-actions">
+      <button class="btn" type="button" id="guide-start">Back to the beginning</button>
+      <button class="btn secondary" type="button" id="guide-clear">Clear this iPad and start over</button>
+      <button class="btn secondary" type="button" id="close-guide">Close</button>
+    </div>
   </dialog>
-
-  <template id="fort-tpl">
-    <svg class="fort" viewBox="0 0 400 250" role="img" aria-label="A block stronghold, 0 of 6 parts placed">
-      <path class="hill" d="M0 206 C90 184 150 196 200 198 C270 200 320 182 400 200 L400 250 L0 250 Z"></path>
-      <g class="piece" data-n="1">
-        <rect class="stone" x="54" y="184" width="292" height="18" rx="3"></rect>
-      </g>
-      <g class="piece" data-n="2">
-        <rect class="stone" x="66" y="112" width="78" height="74" rx="2"></rect>
-        <rect class="stone" x="136" y="130" width="112" height="56" rx="2"></rect>
-        <path class="course" d="M78 136 h50 M78 154 h50 M78 172 h50 M156 148 h80 M156 166 h80"></path>
-      </g>
-      <g class="piece" data-n="3">
-        <rect class="door" x="176" y="148" width="40" height="38" rx="2"></rect>
-        <circle class="knob" cx="206" cy="168" r="3"></circle>
-      </g>
-      <g class="piece" data-n="4">
-        <rect class="tower" x="232" y="70" width="92" height="116" rx="2"></rect>
-        <path class="course" d="M246 98 h64 M246 122 h64 M246 146 h64 M246 170 h64"></path>
-      </g>
-      <g class="piece" data-n="5">
-        <rect class="stone" x="70" y="96" width="18" height="16"></rect>
-        <rect class="stone" x="94" y="96" width="18" height="16"></rect>
-        <rect class="stone" x="118" y="96" width="18" height="16"></rect>
-        <rect class="tower" x="236" y="52" width="18" height="18"></rect>
-        <rect class="tower" x="258" y="52" width="18" height="18"></rect>
-        <rect class="tower" x="280" y="52" width="18" height="18"></rect>
-      </g>
-      <g class="piece" data-n="6">
-        <line class="pole" x1="312" y1="52" x2="312" y2="22"></line>
-        <path class="flag" d="M312 24 h40 l-20 14 h-20 z"></path>
-        <circle class="glowball" cx="278" cy="112" r="22"></circle>
-        <rect class="window" x="262" y="98" width="32" height="28" rx="2"></rect>
-      </g>
-    </svg>
-  </template>
 
   <script src="app.js"></script>
 </body>
