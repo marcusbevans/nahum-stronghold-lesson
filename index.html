@@ -1,253 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nahum 1:7 - The Lord is Our Stronghold</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
-    background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
-    min-height: 100vh;
-    color: #333;
-    padding: 20px;
-    text-align: center;
-  }
-  h1 {
-    font-size: 2.5rem;
-    color: #1a5276;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-    margin-bottom: 10px;
-  }
-  .verse {
-    background: rgba(255,255,255,0.9);
-    border-radius: 20px;
-    padding: 20px;
-    margin: 20px auto;
-    max-width: 800px;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #2c3e50;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-    border: 4px solid #f39c12;
-  }
-  .game-area {
-    background: rgba(255,255,255,0.85);
-    border-radius: 25px;
-    padding: 20px;
-    margin: 20px auto;
-    max-width: 900px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  }
-  .fortress-canvas {
-    position: relative;
-    width: 100%;
-    height: 400px;
-    background: linear-gradient(to top, #228B22 0%, #90EE90 40%, #87CEEB 100%);
-    border-radius: 15px;
-    border: 5px solid #8B4513;
-    margin: 15px 0;
-    overflow: hidden;
-  }
-  .hill {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 80px;
-    background: #228B22;
-    border-radius: 50% 50% 0 0;
-  }
-  .piece {
-    position: absolute;
-    transition: all 0.5s ease;
-    cursor: pointer;
-  }
-  .wall {
-    width: 80px;
-    height: 60px;
-    background: linear-gradient(#A9A9A9, #696969);
-    border: 3px solid #4A4A4A;
-    border-radius: 5px;
-  }
-  .tower {
-    width: 50px;
-    height: 120px;
-    background: linear-gradient(#C0C0C0, #808080);
-    border: 3px solid #4A4A4A;
-    border-radius: 5px 5px 0 0;
-  }
-  .tower::after {
-    content: '';
-    position: absolute;
-    top: -30px;
-    left: 5px;
-    width: 0;
-    height: 0;
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
-    border-bottom: 30px solid #e74c3c;
-  }
-  .flag {
-    font-size: 40px;
-    animation: wave 2s infinite;
-  }
-  @keyframes wave {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-  }
-  .gate {
-    width: 70px;
-    height: 80px;
-    background: #8B4513;
-    border: 4px solid #5D3A1A;
-    border-radius: 5px 5px 0 0;
-  }
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin: 20px 0;
-  }
-  button {
-    background: linear-gradient(#f39c12, #e67e22);
-    color: white;
-    border: none;
-    padding: 15px 25px;
-    font-size: 1.3rem;
-    border-radius: 15px;
-    cursor: pointer;
-    box-shadow: 0 5px 0 #d35400;
-    transition: all 0.1s;
-    font-weight: bold;
-  }
-  button:hover { transform: translateY(2px); box-shadow: 0 3px 0 #d35400; }
-  button:active { transform: translateY(5px); box-shadow: none; }
-  .questions {
-    max-width: 900px;
-    margin: 30px auto;
-  }
-  .question-card {
-    background: rgba(255,255,255,0.9);
-    border-radius: 15px;
-    padding: 15px;
-    margin: 15px 0;
-    cursor: pointer;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    border-left: 8px solid #3498db;
-    transition: all 0.3s;
-  }
-  .question-card:hover { transform: scale(1.02); }
-  .question-card h3 { color: #2980b9; font-size: 1.4rem; margin-bottom: 10px; }
-  .answer {
-    display: none;
-    margin-top: 10px;
-    font-size: 1.2rem;
-    color: #27ae60;
-    background: #e8f8f5;
-    padding: 10px;
-    border-radius: 10px;
-  }
-  .answer.show { display: block; }
-  .reset-btn { background: linear-gradient(#e74c3c, #c0392b); }
-  .celebrate { animation: bounce 0.5s; }
-  @keyframes bounce {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-  }
-  footer { margin-top: 30px; font-size: 1rem; color: #555; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Strong Hold — Nahum 1:7</title>
+  <meta name="description" content="A picture-book lesson for children ages 6–7. Read Nahum 1:7, build a stronghold, and talk about how Jesus Christ is a safe place on a hard day.">
+  <meta name="theme-color" content="#f3ecdf">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,660;1,9..144,560&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>🏰 Build a Stronghold! 🏰</h1>
-  <div class="verse">
-    “The Lord is good, a strong hold in the day of trouble.”<br>
-    <small>— Nahum 1:7</small>
+  <div class="sheet">
+    <header>
+      <div class="topline">
+        <p class="brand">A Strong Hold</p>
+        <button class="ghost" type="button" id="open-guide">Guide</button>
+      </div>
+      <div class="subline">
+        <p id="kicker">Nahum 1:7</p>
+        <p id="progress">1 of 8</p>
+      </div>
+      <div class="turnbar" id="turnbar" hidden>
+        <button class="who" type="button" data-turn="0">Friend 1</button>
+        <button class="who" type="button" data-turn="1">Friend 2</button>
+        <button class="who" type="button" data-turn="2">Friend 3</button>
+      </div>
+      <p class="turn-line" id="turn-line" hidden>Take turns. Tap a name to choose who goes.</p>
+    </header>
+
+    <main>
+      <section class="slide" id="slide-0">
+        <h2 tabindex="-1">Read this together</h2>
+        <p class="lede">A strong hold is a fortress. It is a safe, strong place.</p>
+        <blockquote class="verse">
+          <span class="line" data-line="1">The Lord is good,</span>
+          <span class="line" data-line="2">a strong hold</span>
+          <span class="line" data-line="3">in the day of trouble.</span>
+          <p class="cite">Nahum 1:7</p>
+        </blockquote>
+        <p class="hint">Who is here? Add a name for each builder.</p>
+        <div class="names">
+          <label class="name"><span>Builder 1</span><input data-name="0" maxlength="16" autocomplete="off" placeholder="Name"></label>
+          <label class="name"><span>Builder 2</span><input data-name="1" maxlength="16" autocomplete="off" placeholder="Name"></label>
+          <label class="name"><span>Builder 3</span><input data-name="2" maxlength="16" autocomplete="off" placeholder="Name"></label>
+        </div>
+        <button class="btn" type="button" id="read-btn">We read it together</button>
+        <p class="hint" id="read-done" hidden>The verse is set, like stones in a wall. Press Next.</p>
+      </section>
+
+      <section class="slide" id="slide-1" hidden>
+        <h2 tabindex="-1">What do you see?</h2>
+        <p class="hint">This is a stronghold. Tap a part and say what it does.</p>
+        <img class="picture" src="art/fortress.jpg" width="1100" height="825" alt="A simple stone stronghold on a green hill, with a wooden gate, a tower, and a banner.">
+        <div class="spots">
+          <button class="spot" type="button" data-spot="walls" aria-pressed="false">Walls</button>
+          <button class="spot" type="button" data-spot="tower" aria-pressed="false">Tower</button>
+          <button class="spot" type="button" data-spot="gate" aria-pressed="false">Gate</button>
+          <button class="spot" type="button" data-spot="banner" aria-pressed="false">Banner</button>
+        </div>
+        <div class="notes" id="spot-notes"></div>
+      </section>
+
+      <section class="slide" id="slide-2" hidden>
+        <h2 tabindex="-1">Build a stronghold</h2>
+        <p class="hint">One stone at a time. Each builder places two parts.</p>
+        <div class="stage" data-fort-host="build">
+          <div class="sun" aria-hidden="true"></div>
+        </div>
+        <div class="build-row">
+          <button class="btn" type="button" id="place">Place the ground</button>
+          <p class="count" id="count">0 of 6 parts</p>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-3" hidden>
+        <h2 tabindex="-1">What are some reasons people might need a fortress?</h2>
+        <p class="hint">Tap a reason. Then tell one more out loud.</p>
+        <div class="choices">
+          <button class="choice" type="button" data-reason="storm" aria-pressed="false">
+            <img src="art/storm.jpg" width="720" height="720" alt="A small stone cottage in gentle rain, with warm light in the windows.">
+            <span class="label">Storms</span>
+          </button>
+          <button class="choice" type="button" data-reason="family" aria-pressed="false">
+            <img src="art/shield.jpg" width="720" height="720" alt="A wooden shield leaning on a stone wall beside an olive branch.">
+            <span class="label">To keep family safe</span>
+          </button>
+          <button class="choice" type="button" data-reason="scared" aria-pressed="false">
+            <img src="art/blanket.jpg" width="720" height="720" alt="A cozy blanket fort in a sunny room with a stuffed lamb.">
+            <span class="label">When we feel scared</span>
+          </button>
+          <button class="choice" type="button" data-reason="danger" aria-pressed="false">
+            <span class="mark" aria-hidden="true"></span>
+            <span class="label">When danger is near</span>
+          </button>
+        </div>
+        <div class="notes" id="reason-notes"></div>
+      </section>
+
+      <section class="slide" id="slide-4" hidden>
+        <h2 tabindex="-1">What makes our day a “day of trouble”?</h2>
+        <p class="hint">A hard day can feel like this. Tap one, or just listen. You do not have to share.</p>
+        <div class="feels">
+          <button class="feel" type="button" data-trouble="sad" aria-pressed="false">Sad</button>
+          <button class="feel" type="button" data-trouble="scared" aria-pressed="false">Scared</button>
+          <button class="feel" type="button" data-trouble="hurt" aria-pressed="false">Hurt</button>
+          <button class="feel" type="button" data-trouble="lonely" aria-pressed="false">Lonely</button>
+          <button class="feel" type="button" data-trouble="mistake" aria-pressed="false">I made a mistake</button>
+          <button class="feel" type="button" data-trouble="unkind" aria-pressed="false">Someone was unkind</button>
+        </div>
+        <button class="btn secondary pass" type="button" id="pass">Just listening</button>
+        <div class="notes" id="trouble-notes"></div>
+      </section>
+
+      <section class="slide" id="slide-5" hidden>
+        <h2 tabindex="-1">How is Jesus Christ like a stronghold for us?</h2>
+        <p class="hint">Tap something true. Each builder can choose one.</p>
+        <img class="picture square" src="art/gate.jpg" width="900" height="900" alt="An open wooden gate in a stone wall, with warm light spilling onto the steps.">
+        <div class="feels">
+          <button class="feel" type="button" data-light="loves" aria-pressed="false">He loves me</button>
+          <button class="feel" type="button" data-light="hears" aria-pressed="false">He hears my prayers</button>
+          <button class="feel" type="button" data-light="with" aria-pressed="false">He is with me</button>
+          <button class="feel" type="button" data-light="brave" aria-pressed="false">He helps me be brave</button>
+          <button class="feel" type="button" data-light="forgives" aria-pressed="false">He forgives me</button>
+          <button class="feel" type="button" data-light="safe" aria-pressed="false">He keeps me safe</button>
+        </div>
+        <button class="btn secondary pass" type="button" id="pass-light">Just listening</button>
+        <div id="lamps"></div>
+        <div class="notes" id="light-notes"></div>
+      </section>
+
+      <section class="slide" id="slide-6" hidden>
+        <h2 tabindex="-1">Draw your stronghold</h2>
+        <p class="hint">Walls, a gate, and a tower are enough. Each builder has a page.</p>
+        <div class="turnbar" id="draw-tabs">
+          <button class="who" type="button" data-pad="0">Friend 1</button>
+          <button class="who" type="button" data-pad="1">Friend 2</button>
+          <button class="who" type="button" data-pad="2">Friend 3</button>
+        </div>
+        <div class="tools">
+          <button class="swatch" type="button" data-color="#2a241b" style="background:#2a241b" aria-label="Ink" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-color="#2f5d45" style="background:#2f5d45" aria-label="Moss"></button>
+          <button class="swatch" type="button" data-color="#a08460" style="background:#a08460" aria-label="Stone"></button>
+          <button class="swatch" type="button" data-color="#b85c38" style="background:#b85c38" aria-label="Clay"></button>
+          <button class="tool" type="button" id="undo">Undo</button>
+          <button class="tool" type="button" id="clear">Clear</button>
+        </div>
+        <div class="pads">
+          <canvas class="pad" id="pad-0" data-index="0" width="640" height="420" aria-label="Drawing page for builder 1"></canvas>
+          <canvas class="pad" id="pad-1" data-index="1" width="640" height="420" hidden aria-label="Drawing page for builder 2"></canvas>
+          <canvas class="pad" id="pad-2" data-index="2" width="640" height="420" hidden aria-label="Drawing page for builder 3"></canvas>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-7" hidden>
+        <h2 tabindex="-1">The Lord is good</h2>
+        <p class="lede">A strong hold in the day of trouble.</p>
+        <div class="stage" data-fort-host="always">
+          <div class="sun" aria-hidden="true"></div>
+        </div>
+        <div class="summary" id="summary" hidden>
+          <h3>What we noticed</h3>
+          <ul id="summary-list"></ul>
+        </div>
+        <div class="prayer">
+          <h3>A prayer you may read</h3>
+          <p>Dear Heavenly Father, thank Thee that Thou art good. Thank Thee that Jesus Christ is a stronghold on a day of trouble. Help us remember we can pray. In the name of Jesus Christ, amen.</p>
+        </div>
+        <button class="btn secondary again" type="button" id="again">Start the lesson again</button>
+      </section>
+    </main>
+
+    <footer class="nav">
+      <button class="btn secondary" type="button" id="back">Back</button>
+      <button class="btn" type="button" id="next">Next</button>
+    </footer>
   </div>
 
-  <div class="game-area">
-    <h2>Help build the fortress!</h2>
-    <p>Click the buttons to add pieces to our stronghold.</p>
-    <div class="fortress-canvas" id="canvas">
-      <div class="hill"></div>
-    </div>
-    <div class="buttons">
-      <button onclick="addPiece('wall')">🧱 Add Wall</button>
-      <button onclick="addPiece('tower')">🗼 Add Tower</button>
-      <button onclick="addPiece('gate')">🚪 Add Gate</button>
-      <button onclick="addPiece('flag')">🚩 Add Flag</button>
-      <button class="reset-btn" onclick="resetFortress()">🔄 Start Over</button>
-    </div>
-    <p id="status">Your stronghold is ready to protect!</p>
-  </div>
+  <dialog id="guide">
+    <h2>Lesson guide</h2>
+    <p>For three children, about ages 6 and 7. Read the verse first, then build and talk. There are no wrong taps.</p>
+    <ol>
+      <li>Read Nahum 1:7 together.</li>
+      <li>Look at the fortress, then build one.</li>
+      <li>Ask: What are some reasons people might need a fortress?</li>
+      <li>Ask: What makes our day a “day of trouble”?</li>
+      <li>Ask: How is Jesus Christ like a stronghold for us?</li>
+      <li>Draw a stronghold if you still have wiggles left.</li>
+    </ol>
+    <label class="sound"><input id="sound" type="checkbox"> Quiet tap sound</label>
+    <button class="btn" type="button" id="close-guide">Close</button>
+  </dialog>
 
-  <div class="questions">
-    <h2>Let's Talk About It!</h2>
-    <div class="question-card" onclick="toggleAnswer(this)">
-      <h3>🛡️ Why do people need a fortress?</h3>
-      <div class="answer">
-        To stay safe from enemies, storms, or danger! A fortress keeps people protected inside strong walls.
-      </div>
-    </div>
-    <div class="question-card" onclick="toggleAnswer(this)">
-      <h3>😟 What makes a day a “day of trouble”?</h3>
-      <div class="answer">
-        When we feel scared, sad, sick, or things go wrong. Maybe a friend is mean, or we have a hard day. Jesus is with us then!
-      </div>
-    </div>
-    <div class="question-card" onclick="toggleAnswer(this)">
-      <h3>✝️ How is Jesus like a stronghold?</h3>
-      <div class="answer">
-        Jesus protects us, loves us, and is always strong for us. When we pray and trust Him, He is our safe place in trouble!
-      </div>
-    </div>
-  </div>
+  <template id="fort-tpl">
+    <svg class="fort" viewBox="0 0 400 250" role="img" aria-label="A block stronghold, 0 of 6 parts placed">
+      <path class="hill" d="M0 206 C90 184 150 196 200 198 C270 200 320 182 400 200 L400 250 L0 250 Z"></path>
+      <g class="piece" data-n="1">
+        <rect class="stone" x="54" y="184" width="292" height="18" rx="3"></rect>
+      </g>
+      <g class="piece" data-n="2">
+        <rect class="stone" x="66" y="112" width="78" height="74" rx="2"></rect>
+        <rect class="stone" x="136" y="130" width="112" height="56" rx="2"></rect>
+        <path class="course" d="M78 136 h50 M78 154 h50 M78 172 h50 M156 148 h80 M156 166 h80"></path>
+      </g>
+      <g class="piece" data-n="3">
+        <rect class="door" x="176" y="148" width="40" height="38" rx="2"></rect>
+        <circle class="knob" cx="206" cy="168" r="3"></circle>
+      </g>
+      <g class="piece" data-n="4">
+        <rect class="tower" x="232" y="70" width="92" height="116" rx="2"></rect>
+        <path class="course" d="M246 98 h64 M246 122 h64 M246 146 h64 M246 170 h64"></path>
+      </g>
+      <g class="piece" data-n="5">
+        <rect class="stone" x="70" y="96" width="18" height="16"></rect>
+        <rect class="stone" x="94" y="96" width="18" height="16"></rect>
+        <rect class="stone" x="118" y="96" width="18" height="16"></rect>
+        <rect class="tower" x="236" y="52" width="18" height="18"></rect>
+        <rect class="tower" x="258" y="52" width="18" height="18"></rect>
+        <rect class="tower" x="280" y="52" width="18" height="18"></rect>
+      </g>
+      <g class="piece" data-n="6">
+        <line class="pole" x1="312" y1="52" x2="312" y2="22"></line>
+        <path class="flag" d="M312 24 h40 l-20 14 h-20 z"></path>
+        <circle class="glowball" cx="278" cy="112" r="22"></circle>
+        <rect class="window" x="262" y="98" width="32" height="28" rx="2"></rect>
+      </g>
+    </svg>
+  </template>
 
-  <footer>
-    For kids ages 6-7 • Tap the questions to see answers • Build as many pieces as you like!
-  </footer>
-
-<script>
-  let pieces = [];
-  let pieceCount = 0;
-  const canvas = document.getElementById('canvas');
-
-  function addPiece(type) {
-    const piece = document.createElement('div');
-    piece.className = `piece ${type}`;
-    if (type === 'flag') piece.textContent = '🚩';
-    
-    // Random position on the hill area
-    const left = Math.random() * 70 + 10;
-    const bottom = Math.random() * 40 + 40;
-    piece.style.left = left + '%';
-    piece.style.bottom = bottom + 'px';
-    
-    if (type === 'tower') piece.style.bottom = (bottom + 20) + 'px';
-    
-    canvas.appendChild(piece);
-    pieces.push(piece);
-    pieceCount++;
-    
-    piece.classList.add('celebrate');
-    setTimeout(() => piece.classList.remove('celebrate'), 500);
-    
-    document.getElementById('status').textContent = `Great job! ${pieceCount} piece${pieceCount > 1 ? 's' : ''} in your stronghold! Jesus is our stronghold too!`;
-  }
-
-  function resetFortress() {
-    pieces.forEach(p => p.remove());
-    pieces = [];
-    pieceCount = 0;
-    document.getElementById('status').textContent = 'Your stronghold is ready to protect!';
-  }
-
-  function toggleAnswer(card) {
-    const answer = card.querySelector('.answer');
-    answer.classList.toggle('show');
-  }
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
