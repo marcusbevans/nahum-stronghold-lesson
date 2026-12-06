@@ -21,7 +21,7 @@
       </div>
       <div class="subline">
         <p id="kicker">Nahum 1:7</p>
-        <p id="progress">1 of 8</p>
+        <p id="progress">1 of 7</p>
       </div>
       <div class="turnbar" id="turnbar" hidden>
         <button class="who" type="button" data-turn="0">Friend 1</button>
@@ -66,14 +66,24 @@
 
       <section class="slide" id="slide-2" hidden>
         <h2 tabindex="-1">Build a stronghold</h2>
-        <p class="hint">One stone at a time. Each builder places two parts.</p>
-        <div class="stage" data-fort-host="build">
+        <p class="hint">Tap a paper piece, then drag it with your finger. Build a wall the baddies cannot walk through.</p>
+        <div class="yard" id="yard">
           <div class="sun" aria-hidden="true"></div>
+          <div class="ground" aria-hidden="true"></div>
+          <div class="placed" id="placed"></div>
+          <div class="raiders" id="raiders"></div>
         </div>
-        <div class="build-row">
-          <button class="btn" type="button" id="place">Place the ground</button>
-          <p class="count" id="count">0 of 6 parts</p>
+        <div class="tray" role="group" aria-label="Paper pieces">
+          <button type="button" data-add="wall"><span class="mini wall" aria-hidden="true"></span>Wall</button>
+          <button type="button" data-add="tower"><span class="mini tower" aria-hidden="true"></span>Tower</button>
+          <button type="button" data-add="gate"><span class="mini gate" aria-hidden="true"></span>Gate</button>
+          <button type="button" data-add="banner"><span class="mini banner" aria-hidden="true"></span>Banner</button>
         </div>
+        <div class="build-actions">
+          <button class="btn" type="button" id="attack">Send the baddies</button>
+          <button class="btn secondary" type="button" id="put-away" hidden>Put this piece away</button>
+        </div>
+        <p class="count" id="count">Tap a piece to start.</p>
       </section>
 
       <section class="slide" id="slide-3" hidden>
@@ -133,31 +143,9 @@
       </section>
 
       <section class="slide" id="slide-6" hidden>
-        <h2 tabindex="-1">Draw your stronghold</h2>
-        <p class="hint">Walls, a gate, and a tower are enough. Each builder has a page.</p>
-        <div class="turnbar" id="draw-tabs">
-          <button class="who" type="button" data-pad="0">Friend 1</button>
-          <button class="who" type="button" data-pad="1">Friend 2</button>
-          <button class="who" type="button" data-pad="2">Friend 3</button>
-        </div>
-        <div class="tools">
-          <button class="swatch" type="button" data-color="#2a241b" style="background:#2a241b" aria-label="Ink" aria-pressed="true"></button>
-          <button class="swatch" type="button" data-color="#2f5d45" style="background:#2f5d45" aria-label="Moss"></button>
-          <button class="swatch" type="button" data-color="#a08460" style="background:#a08460" aria-label="Stone"></button>
-          <button class="swatch" type="button" data-color="#b85c38" style="background:#b85c38" aria-label="Clay"></button>
-          <button class="tool" type="button" id="undo">Undo</button>
-          <button class="tool" type="button" id="clear">Clear</button>
-        </div>
-        <div class="pads">
-          <canvas class="pad" id="pad-0" data-index="0" width="640" height="420" aria-label="Drawing page for builder 1"></canvas>
-          <canvas class="pad" id="pad-1" data-index="1" width="640" height="420" hidden aria-label="Drawing page for builder 2"></canvas>
-          <canvas class="pad" id="pad-2" data-index="2" width="640" height="420" hidden aria-label="Drawing page for builder 3"></canvas>
-        </div>
-      </section>
-
-      <section class="slide" id="slide-7" hidden>
         <h2 tabindex="-1">The Lord is good</h2>
         <p class="lede">A strong hold in the day of trouble.</p>
+        <p class="hint" id="held-note" hidden>The baddies came, and your stronghold held.</p>
         <div class="stage" data-fort-host="always">
           <div class="sun" aria-hidden="true"></div>
         </div>
@@ -184,11 +172,11 @@
     <p>For three children, about ages 6 and 7. Read the verse first, then build and talk. There are no wrong taps.</p>
     <ol>
       <li>Read Nahum 1:7 together.</li>
-      <li>Look at the fortress, then build one.</li>
+      <li>Look at the fortress.</li>
+      <li>On the iPad, drag paper pieces into a fort. Then send the baddies. Walls stop them. Gaps let them through.</li>
       <li>Ask: What are some reasons people might need a fortress?</li>
       <li>Ask: What makes our day a “day of trouble”?</li>
       <li>Ask: How is Jesus Christ like a stronghold for us?</li>
-      <li>Draw a stronghold if you still have wiggles left.</li>
     </ol>
     <label class="sound"><input id="sound" type="checkbox"> Quiet tap sound</label>
     <button class="btn" type="button" id="close-guide">Close</button>
